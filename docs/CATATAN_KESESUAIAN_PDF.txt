@@ -1,0 +1,58 @@
+CATATAN KESESUAIAN PROJECT DENGAN PDF
+Sistem Manajemen Perpustakaan & E-Catalog Buku Digital - Opsi B
+Penyusun: Elvino Octa Dinova
+
+1. AKTOR DAN HAK AKSES (PDF REQUIREMENT & PROBLEM ANALYSIS)
+- Petugas: mengelola data buku, kategori/rak, anggota, peminjaman,
+  pengembalian, denda, dan laporan.
+- Anggota/Siswa: login, melihat E-Catalog, mencari/filter buku, dan melihat
+  informasi peminjaman melalui menu Pinjaman Saya sesuai kebutuhan minimum PDF.
+- Pengembangan tambahan: anggota juga dapat mengajukan buku dari E-Catalog;
+  Petugas tetap menjadi pihak yang menyetujui dan mencatat transaksi resmi.
+- Antarmuka aplikasi hanya memiliki dua kelompok akses: Petugas dan Anggota. Halaman pengelolaan akun Petugas dan dashboard Admin tidak disertakan sebagai menu aplikasi.
+  Menu Data Petugas tidak ditampilkan karena pengelolaan akun Petugas bukan
+  fitur tersendiri pada daftar kebutuhan PDF.
+- Pencatatan pinjam/kembali dilakukan oleh Petugas. Fitur pengajuan buku oleh
+  Anggota adalah pengembangan tambahan di atas kebutuhan minimum PDF.
+
+2. ACUAN DATABASE (PDF SYSTEM & DATABASE DESIGN)
+Nama database: db_perpustakaan
+Tabel inti ERD PDF: petugas, anggota, kategori, buku, peminjaman,
+       detail_peminjaman, pengembalian, denda.
+Tabel tambahan alur permintaan: permintaan_peminjaman dan detail_permintaan.
+
+Pemetaan kolom mengikuti kamus data PDF, termasuk petugas.role dan
+buku.lokasi_rak. Tidak dibuat tabel rak terpisah karena ERD PDF menyimpan
+lokasi rak di dalam tabel buku.
+
+Catatan role: kamus data PDF menuliskan petugas.role ENUM('admin','petugas')
+dan diagram login menampilkan kelompok admin/petugas serta anggota. Agar
+antarmuka sesuai dua aktor utama PDF, nilai admin lama dipetakan ke kelompok
+akses Petugas. Akun Petugas baru dibuat dengan role 'petugas'. Anggota
+merupakan akun pada tabel anggota, bukan nilai ENUM di tabel petugas.
+
+3. PENYESUAIAN FITUR
+- Menu Data Petugas dihapus dari navigasi dan halaman lamanya diarahkan ke
+  Dashboard Petugas.
+- Tidak ada role Admin terpisah pada antarmuka; kelompok akses hanya Petugas
+  dan Anggota.
+- Satu nomor peminjaman dapat memiliki beberapa baris detail_peminjaman,
+  sesuai relasi peminjaman ke detail peminjaman pada ERD.
+- Hubungan pengembalian dan denda ke peminjaman dibuat UNIQUE agar maksimal
+  satu catatan pengembalian dan satu catatan denda per transaksi, mengikuti
+  kardinalitas 0..1 pada diagram.
+
+4. HAL YANG MASIH MENUNGGU KONFIRMASI GURU
+PDF Requirement menyebut aturan denda belum ditentukan. Aplikasi menggunakan
+contoh Rp1.000 per hari agar proses bisa diuji. Jangan menyebut nominal ini
+sebagai aturan resmi sebelum dikonfirmasi kepada guru/perpustakaan.
+
+5. BATAS PEMERIKSAAN
+File PHP paket ini perlu diperiksa sintaks dan diuji kembali di XAMPP/Laragon.
+Pengujian koneksi, query, login, dan alur transaksi harus dilakukan pada
+komputer pengguna. Gunakan PANDUAN_PENGUJIAN.txt untuk mencatat hasil
+sebenarnya dan mengambil screenshot sebagai bukti laporan.
+
+
+FITUR TAMBAHAN ATAS KEBUTUHAN ALUR ANGGOTA
+Anggota dapat memilih satu atau beberapa buku di E-Catalog dan mengajukan peminjaman. Permintaan masuk ke menu Petugas > Permintaan Peminjaman. Petugas dapat menyetujui dan mencatat transaksi atau menolak. Saat diajukan, stok belum berkurang; stok diperiksa kembali dan baru dikurangi ketika Petugas menyetujui. Fitur antrean menggunakan tabel tambahan permintaan_peminjaman dan detail_permintaan. Kedua tabel ini merupakan pengembangan tambahan, bukan tabel yang tergambar di ERD inti PDF. Struktur tabel inti ERD PDF tidak diubah.

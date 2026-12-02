@@ -1,0 +1,27 @@
+FITUR PENGAJUAN PEMINJAMAN OLEH ANGGOTA
+
+ANGGOTA
+1. Login sebagai Anggota.
+2. Buka menu E-Catalog Buku.
+3. Centang satu atau beberapa buku yang ingin dipinjam.
+4. Atur jumlah buku, lalu klik Ajukan Peminjaman Buku Terpilih.
+5. Buka menu Permintaan Saya untuk melihat status Menunggu, Disetujui, atau Ditolak.
+
+PETUGAS
+1. Login sebagai Petugas.
+2. Buka menu Permintaan Peminjaman.
+3. Periksa nama anggota, daftar buku, jumlah, dan stok.
+4. Klik Setujui & Catat untuk membuat transaksi peminjaman resmi, atau Tolak.
+5. Setelah disetujui, transaksi muncul di Sirkulasi/Laporan dan Pinjaman Saya anggota.
+
+ATURAN STOK
+- Saat anggota mengajukan, stok belum dikurangi.
+- Saat Petugas menyetujui, sistem memeriksa ulang stok dan baru menguranginya.
+- Jika stok berubah dan tidak mencukupi, persetujuan dibatalkan dan permintaan tetap Menunggu.
+- Jika Petugas menolak, stok tidak berubah.
+
+DATABASE
+- Instalasi baru: import database.sql.
+- Database lama yang sudah berisi data: import upgrade_permintaan.sql saja.
+- Tabel tambahan: permintaan_peminjaman dan detail_permintaan.
+- Delapan tabel inti pada ERD PDF tetap dipertahankan.

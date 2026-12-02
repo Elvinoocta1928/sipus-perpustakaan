@@ -1,0 +1,16 @@
+# XAMPP / runtime
+*.log
+*.tmp
+
+# Environment and database credentials
+.env
+config.php
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# PHP cache
+*.cache
